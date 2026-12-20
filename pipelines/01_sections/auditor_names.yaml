@@ -1,0 +1,28 @@
+# 監査法人名の名寄せ（auditor_names.py）の条件。build_firm_list.py の auditor 列に使う。
+# 名前を正規化した「キー」が同じなら同じ監査法人。キーが違っても、PCAOB 番号（dei:AuditorFirmId の最頻値）が
+# 同じで、次のどれかに当てはまれば同じ監査法人とみなす。
+
+# 正規化で末尾から外す法人格・肩書（繰り返し外す）。正規化は大文字化、括弧内の削除、& と + を AND に、記号を空白に。
+suffixes: [LLP, L L P, LLC, PLLC, PC, P C, PA, P A, LTD, LIMITED, INC, CO, LP, S C, SC,
+           CHARTERED, CHARTERED ACCOUNTANTS, CHARTERED PROFESSIONAL ACCOUNTANTS,
+           CPA, CPAS, CERTIFIED PUBLIC ACCOUNTANTS, ACCOUNTANTS, AND COMPANY, AND]
+
+# 同じ PCAOB 番号のキー同士をまとめる条件（空白を除いた文字列で比べる）
+merge:
+  prefix_min_chars: 3        # 一方が他方の先頭部分（例: FORVIS / FORVIS MAZARS、BONADIO / BONADIO AND）
+  contains_min_chars: 5      # 一方が他方に含まれる（例: MCKENNON / DBBMCKENNON、KREIT AND CHIU / PARIS KREIT AND CHIU）
+  similarity: 0.85           # 綴りの誤り（difflib の比。例: EIDE BAILY / EIDE BAILLY、MANNING ELLIOT / MANNING ELLIOTT）
+
+# 監査法人名ではない値（地名・担当者名・誤った取り込み）。法人格・肩書だけの値も同じ扱い。PCAOB 番号の主な監査法人に割り当てる。番号が無ければ空欄。
+not_firm_keys: [P, D, AUDITOR, FINANCIAL STATEMENTS, CLEVELAND OHIO, SAN JOSE, NEW YORK NEW YORK,
+                JACKSONVILLE FLORIDA, VALLEY STREAM, MEGHANN HARTLEY, NTER MARGIN 0PT CONSOLIDATED]
+
+# 規則では拾えない略称・綴りの誤り（キー → まとめ先のキー）。同じ PCAOB 番号で確認したものだけ載せる。
+# 改称・合併（例: Mayer Hoffman McCann → CBIZ、Liebman Goldberg & Hymowitz → Liebman Hymowitz）は別の名前のまま残す。
+aliases:
+  EY: ERNST AND YOUNG                                   # PCAOB 42
+  KMPG: KPMG                                            # PCAOB 185
+  TADD: TAAD                                            # PCAOB 5854
+  MS: MOORE STEPHENS CPAS A PROFESSIONAL CORPORATION    # PCAOB 717
+  MSPC: MOORE STEPHENS CPAS A PROFESSIONAL CORPORATION  # PCAOB 717
+  GGF: GUANGZHOU GOOD FAITH                             # PCAOB 2729

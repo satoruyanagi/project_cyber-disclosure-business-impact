@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+.venv/
+.pytest_cache/
+# 大きなデータ・第三者データ・未公開資料は含めない
+data/
+experiments/runs/*/evidence.jsonl
+experiments/runs/*/responses_raw.jsonl
+experiments/runs/*/inputs.jsonl
+results/**/matches*.csv
+results/**/*matches.csv
+results/florackis_direct/*/parts/
+reference/us_panel.csv
+reference/*.pdf
+*.xlsx
+*.docx
+old/

@@ -1,0 +1,368 @@
+# Item 1C 本文の終端補正（書類単位）。extractor v3 の共通規則は変えず、確認済みの書類だけ終端を直す。
+# 適用: overrides.apply_override（extract_sections.section_record と apply_boundary_overrides.py から呼ぶ）
+# end_before_line   : 本文（改行区切りの行）で、開始行より後ろに最初に現れるこの行の直前で打ち切る（前後空白除去・大小文字無視の完全一致）
+# drop_trailing_lines: 打ち切り後、末尾から捨てる行数（ページ脚注「…Form 10-K」「PART I」など）
+# expected_words_before: 補正前の語数。一致しないときは適用しない（別の抽出結果への誤適用を防ぐ）
+# cik '*' は同一 accession の全登録者（合同提出）に同じ補正を適用する
+overrides:
+- fiscal_year: 2023
+  accession_no: 0000065984-24-000012
+  cik: '*'
+  company_name: ENTERGY (joint filing, 6 registrants)
+  section: 1C
+  end_before_line: ENTERGY ARKANSAS, LLC AND SUBSIDIARIES
+  drop_trailing_lines: 0
+  expected_words_before: 80310
+- fiscal_year: 2023
+  accession_no: 0000895421-24-000300
+  cik: 0000895421
+  company_name: MORGAN STANLEY
+  section: 1C
+  end_before_line: Management’s Discussion and Analysis of Financial Condition and
+    Results of Operations
+  drop_trailing_lines: 1
+  expected_words_before: 91838
+- fiscal_year: 2023
+  accession_no: 0000915389-24-000016
+  cik: 0000915389
+  company_name: EASTMAN CHEMICAL CO
+  section: 1C
+  end_before_line: INFORMATION ABOUT OUR EXECUTIVE OFFICERS
+  drop_trailing_lines: 0
+  expected_words_before: 1767
+- fiscal_year: 2023
+  accession_no: 0000950170-24-020149
+  cik: 0001593538
+  company_name: NAVIENT CORP
+  section: 1C
+  end_before_line: Quantitative and Qualitative Disclosures about Market Risk
+  drop_trailing_lines: 0
+  expected_words_before: 4076
+- fiscal_year: 2023
+  accession_no: 0001000753-24-000012
+  cik: '0001000753'
+  company_name: INSPERITY, INC.
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 1
+  expected_words_before: 827
+- fiscal_year: 2023
+  accession_no: 0001110803-24-000010
+  cik: 0001110803
+  company_name: ILLUMINA, INC.
+  section: 1C
+  end_before_line: Environmental Matters
+  drop_trailing_lines: 0
+  expected_words_before: 1730
+- fiscal_year: 2023
+  accession_no: 0001213900-24-061848
+  cik: '0000773717'
+  company_name: American Clean Resources Group
+  section: 1C
+  end_before_line: U.S. FEDERAL LAWS
+  drop_trailing_lines: 0
+  expected_words_before: 670
+- fiscal_year: 2023
+  accession_no: 0001326160-24-000037
+  cik: '0001326160'
+  company_name: Duke Energy CORP
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 0
+  expected_words_before: 1778
+- fiscal_year: 2023
+  accession_no: 0001601712-24-000047
+  cik: '0001601712'
+  company_name: Synchrony Financial
+  section: 1C
+  end_before_line: REGULATION
+  drop_trailing_lines: 0
+  expected_words_before: 33897
+- fiscal_year: 2023
+  accession_no: 0001618755-24-000017
+  cik: 0001618755
+  company_name: Restaurant Brands Inte
+  section: 1C
+  end_before_line: Executive Officers of Restaurant Brands International, Inc., General
+    Partner of Registrant
+  drop_trailing_lines: 0
+  expected_words_before: 2098
+- fiscal_year: 2023
+  accession_no: 0001618756-24-000020
+  cik: 0001618756
+  company_name: Restaurant Brands Inte
+  section: 1C
+  end_before_line: Executive Officers of the Registrant
+  drop_trailing_lines: 0
+  expected_words_before: 2092
+- fiscal_year: 2023
+  accession_no: 0001628280-24-007207
+  cik: 0001981792
+  company_name: Howard Hughes Holdings
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 1
+  expected_words_before: 731
+- fiscal_year: 2024
+  accession_no: 0000027419-24-000032
+  cik: 0000027419
+  company_name: TARGET CORP
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 2
+  expected_words_before: 1012
+- fiscal_year: 2024
+  accession_no: 0000721371-24-000056
+  cik: '0000721371'
+  company_name: CARDINAL HEALTH INC
+  section: 1C
+  end_before_line: Properties and Legal Proceedings
+  drop_trailing_lines: 1
+  expected_words_before: 637
+- fiscal_year: 2024
+  accession_no: 0000915389-25-000012
+  cik: 0000915389
+  company_name: EASTMAN CHEMICAL CO
+  section: 1C
+  end_before_line: INFORMATION ABOUT OUR EXECUTIVE OFFICERS
+  drop_trailing_lines: 0
+  expected_words_before: 1959
+- fiscal_year: 2024
+  accession_no: 0000950170-24-087843
+  cik: 0000789019
+  company_name: MICROSOFT CORP
+  section: 1C
+  end_before_line: Item 2, 3, 4
+  drop_trailing_lines: 1
+  expected_words_before: 1246
+- fiscal_year: 2024
+  accession_no: 0000950170-25-029207
+  cik: 0001593538
+  company_name: NAVIENT CORP
+  section: 1C
+  end_before_line: Quantitative and Qualitative Disclosures about Market Risk
+  drop_trailing_lines: 3
+  expected_words_before: 3373
+- fiscal_year: 2024
+  accession_no: 0001000753-25-000008
+  cik: '0001000753'
+  company_name: INSPERITY, INC.
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 1
+  expected_words_before: 827
+- fiscal_year: 2024
+  accession_no: 0001110803-25-000019
+  cik: 0001110803
+  company_name: ILLUMINA, INC.
+  section: 1C
+  end_before_line: Environmental Matters
+  drop_trailing_lines: 1
+  expected_words_before: 1688
+- fiscal_year: 2024
+  accession_no: 0001326160-25-000072
+  cik: '0001326160'
+  company_name: Duke Energy CORP
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 0
+  expected_words_before: 1745
+- fiscal_year: 2024
+  accession_no: 0001562762-24-000155
+  cik: 0000876427
+  company_name: MONRO, INC.
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 1
+  expected_words_before: 1182
+- fiscal_year: 2024
+  accession_no: 0001618755-25-000010
+  cik: 0001618755
+  company_name: Restaurant Brands Inte
+  section: 1C
+  end_before_line: Executive Officers of Restaurant Brands International, Inc., General
+    Partner of Registrant
+  drop_trailing_lines: 0
+  expected_words_before: 1897
+- fiscal_year: 2024
+  accession_no: 0001618756-25-000087
+  cik: 0001618756
+  company_name: Restaurant Brands Inte
+  section: 1C
+  end_before_line: Executive Officers of the Registrant
+  drop_trailing_lines: 0
+  expected_words_before: 1891
+- fiscal_year: 2024
+  accession_no: 0001628280-25-008128
+  cik: 0001981792
+  company_name: Howard Hughes Holdings
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 2
+  expected_words_before: 711
+- fiscal_year: 2025
+  accession_no: 0000027419-25-000018
+  cik: 0000027419
+  company_name: TARGET CORP
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 2
+  expected_words_before: 1017
+- fiscal_year: 2025
+  accession_no: 0000721371-25-000079
+  cik: '0000721371'
+  company_name: CARDINAL HEALTH INC
+  section: 1C
+  end_before_line: Properties and Legal Proceedings
+  drop_trailing_lines: 2
+  expected_words_before: 618
+- fiscal_year: 2025
+  accession_no: 0000915389-26-000013
+  cik: 0000915389
+  company_name: EASTMAN CHEMICAL CO
+  section: 1C
+  end_before_line: INFORMATION ABOUT OUR EXECUTIVE OFFICERS
+  drop_trailing_lines: 0
+  expected_words_before: 1819
+- fiscal_year: 2025
+  accession_no: 0000950170-25-100235
+  cik: 0000789019
+  company_name: MICROSOFT CORP
+  section: 1C
+  end_before_line: Item 2, 3, 4
+  drop_trailing_lines: 1
+  expected_words_before: 1259
+- fiscal_year: 2025
+  accession_no: 0001000753-26-000011
+  cik: '0001000753'
+  company_name: INSPERITY, INC.
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 2
+  expected_words_before: 870
+- fiscal_year: 2025
+  accession_no: 0001050441-26-000021
+  cik: '0001050441'
+  company_name: EAGLE BANCORP INC
+  section: 1C
+  end_before_line: Properties
+  drop_trailing_lines: 2
+  expected_words_before: 832
+- fiscal_year: 2025
+  accession_no: 0001110803-26-000024
+  cik: 0001110803
+  company_name: ILLUMINA, INC.
+  section: 1C
+  end_before_line: Environmental Matters
+  drop_trailing_lines: 1
+  expected_words_before: 1526
+- fiscal_year: 2025
+  accession_no: 0001193125-26-076753
+  cik: 0001593538
+  company_name: NAVIENT CORP
+  section: 1C
+  end_before_line: Quantitative and Qualitative Disclosures about Market Risk
+  drop_trailing_lines: 3
+  expected_words_before: 3361
+- fiscal_year: 2025
+  accession_no: 0001326160-26-000014
+  cik: '0001326160'
+  company_name: Duke Energy CORP
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 0
+  expected_words_before: 1860
+- fiscal_year: 2025
+  accession_no: 0001493152-26-024641
+  cik: 0001119643
+  company_name: NUTRA PHARMA CORP
+  section: 1C
+  end_before_line: Risks
+  drop_trailing_lines: 0
+  expected_words_before: 992
+- fiscal_year: 2025
+  accession_no: 0001618755-26-000009
+  cik: 0001618755
+  company_name: Restaurant Brands Inte
+  section: 1C
+  end_before_line: Executive Officers of Restaurant Brands International, Inc., General
+    Partner of Registrant
+  drop_trailing_lines: 0
+  expected_words_before: 1876
+- fiscal_year: 2025
+  accession_no: 0001618756-26-000017
+  cik: 0001618756
+  company_name: Restaurant Brands Inte
+  section: 1C
+  end_before_line: Executive Officers of the Registrant
+  drop_trailing_lines: 1
+  expected_words_before: 1870
+- fiscal_year: 2025
+  accession_no: 0001628280-26-009710
+  cik: 0001981792
+  company_name: Howard Hughes Holdings
+  section: 1C
+  end_before_line: PROPERTIES
+  drop_trailing_lines: 2
+  expected_words_before: 658
+- fiscal_year: 2024
+  accession_no: 0001437749-25-008029
+  cik: 0000814676
+  company_name: CPS TECHNOLOGIES CORP/DE/
+  section: 1C
+  type: raw_span
+  start_pos: 48790
+  end_pos: 50677
+  start_line: Item 1C. Cybersecurity
+  end_line: Item 2. Properties
+  expected_words_before: 2084
+  reason: cyd最大塊が注記(2)を指していた。実際の1C見出し→Item 2の直前
+- fiscal_year: 2024
+  accession_no: 0001437749-25-009524
+  cik: 0000864240
+  company_name: SYPRIS SOLUTIONS INC
+  section: 1C
+  type: raw_span
+  start_pos: 97876
+  end_pos: 103036
+  start_line: Item 1C.
+  end_line: Item 2.
+  expected_words_before: 771
+  reason: cyd最大塊が財務諸表注記を指していた
+- fiscal_year: 2024
+  accession_no: 0001437749-25-010652
+  cik: 0001089815
+  company_name: Elite Health Systems Inc.
+  section: 1C
+  type: raw_span
+  start_pos: 86455
+  end_pos: 90459
+  start_line: Item 1C. Cybersecurity
+  end_line: Item 2. Properties.
+  expected_words_before: 1851
+  reason: cyd最大塊が注記Cを指していた
+- fiscal_year: 2024
+  accession_no: 0001437749-25-010730
+  cik: 0001389545
+  company_name: Stablecoin Development Corp
+  section: 1C
+  type: raw_span
+  start_pos: 98358
+  end_pos: 102028
+  start_line: ITEM 1C.
+  end_line: ITEM 2.
+  expected_words_before: 1338
+  reason: cyd最大塊が注記23を指していた
+- fiscal_year: 2023
+  accession_no: 0001057706-24-000004
+  cik: '0001057706'
+  company_name: FIRST BANCORP /PR/
+  section: 1C
+  type: raw_span
+  start_pos: 177190
+  end_pos: 184451
+  start_line: Item 1C. Cybersecurity
+  end_line: Item 2. Properties
+  expected_words_before: 5246
+  reason: 'multi_candidate: 本文中の相互参照「Item 1C. Cybersecurity of Form 10-K」を開始と取り違え。実際の1C見出し→Item
+    2'

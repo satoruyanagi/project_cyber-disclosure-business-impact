@@ -1,0 +1,33 @@
+# サイバー事象―事業活動の関係抽出（Item 1A / 1C 全文処理）の実験条件。スクリプト: relation_extract.py
+# プロンプトにこれらの条件は書かない（CLAUDE.md）。値を変えたら run_name（実行版）を分けること。
+version: relation_v1
+
+prompt:
+  file: form10k_sections/prompts/05_risk_impact/system_prompt_relation_annotator_v1.md
+  body_marker: "\n---\n"          # この区切りより後ろ（最初の1回）がシステムプロンプト本文。そのまま使う
+
+model:
+  id: claude-sonnet-5-5           # 指定モデル。利用不可なら中断して報告（自動切替しない）
+  effort: medium
+  executor: "claude -p (Claude Code CLI)"   # ANTHROPIC_API_KEY なし。CLIの認証で実行
+  timeout_sec: 900
+  max_budget_usd_per_call: 2.0
+  max_retries: 2                  # 検証失敗・通信失敗の再試行（初回を除く）
+  workers: 6
+
+ledger:                           # 入力台帳（読み取り元）。item_status の定義はこの台帳に従う
+  processing_ledger: form10k_sections/results/florackis_direct/full_fy2022_2025/processing_ledger.csv
+  firm_list: form10k_sections/results/extraction_qa/fy2023_2025/firm_list.csv
+  sections_dir: form10k_sections/data/01_sections/fy2023_2025
+  section_dirs: {"1": item1, "1A": item1a, "1C": item1c}
+  section_shards: {"1A": {2022: 2}}
+  years: [2022, 2023, 2024, 2025]
+  run_status: [body_present, reference_only]     # 本文を処理する状態（参照のみも本文があるので処理する）
+
+chunking:
+  max_target_words: 1500          # 1チャンクの target 語数の上限（段落境界で詰める）
+  max_unit_words: 350             # この語数を超える段落は文境界で分割
+  context_words: 150              # 前後の context の語数（同一Item内のみ。隣接チャンクの target 末尾/先頭）
+  unwrap_max_width: 160           # 固定幅折り返しの本文を段落に戻す（goldset と同じ規則）
+
+out_root: form10k_sections/experiments/runs/risk_impact

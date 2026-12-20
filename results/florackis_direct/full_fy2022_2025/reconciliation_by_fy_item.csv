@@ -1,0 +1,9 @@
+item,fiscal_year,registrant_rows,ledger_keys,unique_accessions,body_present,reference_only,not_applicable,heading_only,out_of_scope_regime,unmeasured_extraction_failed,unmeasured_input_missing,quarantined,ledger_total_check
+1A,2022,4435,4421,4421,4112,5,273,0,0,31,0,0,4421
+1A,2023,4570,4556,4556,4242,4,274,0,0,36,0,0,4556
+1A,2024,4761,4747,4747,4415,6,290,0,0,36,0,0,4747
+1A,2025,5003,4990,4990,4665,8,289,0,0,28,0,0,4990
+1C,2022,4435,4421,4421,0,0,2,0,4419,0,0,0,4421
+1C,2023,4570,4556,4556,3486,14,98,3,834,121,0,0,4556
+1C,2024,4761,4747,4747,4580,4,16,3,0,144,0,0,4747
+1C,2025,5003,4990,4990,4911,2,10,0,0,67,0,0,4990

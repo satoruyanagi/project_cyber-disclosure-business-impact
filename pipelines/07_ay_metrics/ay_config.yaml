@@ -1,0 +1,67 @@
+version: 2
+risk_section: "1A"
+business_section: "1"
+years: [2022, 2025]
+min_chars_no_space: 2000
+out_dir: form10k_sections/results/ay_metrics/fy2023_2025_v2
+legacy_out_dir: form10k_sections/results/ay_metrics/fy2023_2025
+
+pilot:
+  years: [2023, 2024, 2025]
+  ciks:
+    - "0000001750"
+    - "0000001800"
+    - "0000002098"
+    - "0000002186"
+    - "0000002488"
+
+specificity:
+  model: en_core_web_sm
+  max_length: 2000000
+  workers: 4
+  batch_size: 4
+  content_pos: [NOUN, PROPN, VERB, ADJ, ADV]
+  entity_labels:
+    - ORG
+    - PERSON
+    - NORP
+    - GPE
+    - LOC
+    - FAC
+    - DATE
+    - TIME
+    - MONEY
+    - PERCENT
+    - QUANTITY
+    - CARDINAL
+    - ORDINAL
+    - PRODUCT
+    - EVENT
+    - LAW
+  entity_groups:
+    organization: [ORG, PERSON, NORP]
+    location: [GPE, LOC, FAC]
+    quantity_time: [DATE, TIME, MONEY, PERCENT, QUANTITY, CARDINAL, ORDINAL]
+    business_environment: [PRODUCT, EVENT, LAW]
+
+boilerplate:
+  ngram: 4
+  min_share: 0.75
+
+relevance:
+  lowercase: true
+  token_pattern: "(?u)\\b[A-Za-z][A-Za-z0-9'’-]+\\b"
+  stop_words: english
+  ngram_range: [1, 2]
+  min_df: 5
+  max_df: 1.0
+  sublinear_tf: true
+
+# v3: balanced-panel mode (python ay_metrics.py --panel --full). Used only with --panel.
+panel:
+  out_dir: form10k_sections/results/ay_metrics/fy2023_2025_v3
+  pre_years: [2022]
+  post_years: [2024, 2025]
+  excluded_years: [2023]
+  # Reused only when text hash, config hash, model, spaCy version and cache version all match.
+  specificity_cache_seed: form10k_sections/results/ay_metrics/fy2023_2025_v2/full/cache/specificity.jsonl

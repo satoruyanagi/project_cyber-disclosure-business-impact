@@ -1,0 +1,163 @@
+# 原文確認済みの分類漏れ（短い 1C）に旗を足す。extractor の共通規則は変えず、書類単位で追加する。
+# 適用: overrides.apply_flags。語数・文字数・状態は変えない。
+flags:
+- fiscal_year: 2023
+  accession_no: 0000040729-24-000004
+  cik: 0000040729
+  company_name: Ally Financial Inc.
+  section: 1C
+  add_flags:
+  - incorp_ref
+  classification: 他節への参照のみ
+- fiscal_year: 2024
+  accession_no: 0001477932-25-000298
+  cik: 0001386044
+  company_name: Awareness Group, Inc.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2023
+  accession_no: 0001213900-24-032953
+  cik: 0001852973
+  company_name: Borealis Foods Inc.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2024
+  accession_no: 0001628280-25-017861
+  cik: 0001852973
+  company_name: Borealis Foods Inc.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2024
+  accession_no: 0001683168-24-005079
+  cik: 0001816554
+  company_name: EVENTIKO INC.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2024
+  accession_no: 0001683168-24-006126
+  cik: 0001939937
+  company_name: Exousia Bio, Inc.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2025
+  accession_no: 0001171520-26-000037
+  cik: 0001807689
+  company_name: FAST CASUAL CONCEPTS, INC.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2023
+  accession_no: 0001571949-24-000007
+  cik: 0001571949
+  company_name: Intercontinental Exchange, Inc.
+  section: 1C
+  add_flags:
+  - incorp_ref
+  classification: 他節への参照のみ
+- fiscal_year: 2023
+  accession_no: 0000019617-24-000225
+  cik: 0000019617
+  company_name: JPMORGAN CHASE & CO
+  section: 1C
+  add_flags:
+  - incorp_ref
+  classification: 他節への参照のみ
+- fiscal_year: 2023
+  accession_no: 0001509991-24-000029
+  cik: 0001509991
+  company_name: Kosmos Energy Ltd.
+  section: 1C
+  add_flags:
+  - incorp_ref
+  classification: 他節への参照のみ
+- fiscal_year: 2023
+  accession_no: 0001683168-24-002466
+  cik: 0001594968
+  company_name: Loan Artificial Intelligence Corp.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2024
+  accession_no: 0001683168-24-005873
+  cik: 0001985554
+  company_name: Londax Corp.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2025
+  accession_no: 0001977837-25-000024
+  cik: 0001977837
+  company_name: MADE IN USA INC.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2024
+  accession_no: 0001683168-24-007024
+  cik: 0001978111
+  company_name: Naploy Corp.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2024
+  accession_no: 0001683168-24-006701
+  cik: 0001941360
+  company_name: Neolara Corp.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2023
+  accession_no: 0001826466-24-000041
+  cik: '0001145604'
+  company_name: NIKA PHARMACEUTICALS, INC
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2023
+  accession_no: 0001683168-24-002236
+  cik: 0001103795
+  company_name: QS Energy, Inc.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2023
+  accession_no: 0001683168-24-006824
+  cik: 0001624985
+  company_name: SUPA Consolidated Inc.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2024
+  accession_no: 0001683168-24-006272
+  cik: '0001434601'
+  company_name: Transglobal Management Group, Inc.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略
+- fiscal_year: 2023
+  accession_no: 0001683168-24-001685
+  cik: 0001759186
+  company_name: Z Squared Inc.
+  section: 1C
+  add_flags:
+  - not_applicable
+  classification: 該当なし・省略

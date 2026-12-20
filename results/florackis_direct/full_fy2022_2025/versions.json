@@ -1,0 +1,8 @@
+{
+  "rules_csv_sha256": "c7636a78b77e92645b7092bbdaa65ecd040313de2fe0272e8a84998c6d245aa5",
+  "matcher_sha256": "baadf4c384bf741fe763e4dbfe9a0320621f1f39dbb9b14331ce7ab5948f4755",
+  "runner_sha256": "74f2eaa1e1804e6e0d6f289bc3ab56b310c112727730b0b6d29faeb72908352a",
+  "git_head": "4ce067eb5a7b33acc75954b511ece3925badcc9c",
+  "python": "3.9.6",
+  "run_scope": "full_fy2022_2025"
+}

@@ -1,0 +1,7 @@
+rule_id,triggers_any,require_any_same_sentence,exclude_any_same_sentence,source_page
+D01,attack,cyber-|cyber|networks|systems|products|services|datacenter|infrastructure,terror|war|contraband|bombs,392
+D02,threat,cyber-|cyber|networks|systems|products|services|datacenter|infrastructure,terror|simulator|disease|legal action|competitive|competitors|substitute|patent|nuclear|life|threaten,392
+D03,computer|information system,malware|virus|viruses|intrusions,,392
+D04,malicious,software|programs|third parties|attacks,fires|product sales|warranty claim,392
+D05,breaches,,fiduciary duty|fiduciary duties|covenant|credit|agreement|warranty|warranties|obligations|regulations|contract|resolution,392
+D06,hacker|hacking|social engineering|denial of service|denial-of-service|phishing|cyberattack|cyberattacks|cyber risk|cyber security|cybersecurity|cyber intrusions|unauthorized access|breach in security|security breach,,,392
