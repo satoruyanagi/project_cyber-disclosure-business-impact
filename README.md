@@ -31,4 +31,4 @@ Raw 10-K/8-K filings and extracted section text (obtainable from SEC EDGAR), per
 
 - Exploratory analysis; results are not causal estimates. The validity of the LLM extraction has not been verified against human adjudication.
 - Paths in the scripts follow the original working layout (`form10k_sections/...`); see `config.yaml`.
-- License: not yet specified.
+- License: MIT (see `LICENSE`). The Florackis et al. (2023) dictionary rules follow Appendix A of that paper; SEC filings are public documents from EDGAR.
